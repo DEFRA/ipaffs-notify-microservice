@@ -2,12 +2,12 @@ ARG IMAGE_ACR=docker.io
 
 # Stage 1: source of the Java truststore with the Defra certificates (base image mirrored into
 # ACR by the pipeline)
-FROM ${IMAGE_ACR}/defradigital/java:jre-21 AS builder
+FROM ${IMAGE_ACR}/defradigital/java:jre-25 AS builder
 
 # ==============================================================================
 # Stage 2: Hardened Runtime (Google Distroless)
 # ==============================================================================
-FROM gcr.io/distroless/java21-debian13:nonroot
+FROM gcr.io/distroless/java25-debian13:nonroot
 WORKDIR /app
 
 # Copy Java cacerts containing Defra certificates from builder (the JRE's default truststore)
