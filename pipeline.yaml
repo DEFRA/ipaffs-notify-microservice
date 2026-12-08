@@ -44,3 +44,4 @@ stages:
       dockerFile: Dockerfile
       sonarAnalysis: true
       sonarReferenceBranch: master
+      jdkVersion: '1.25'
